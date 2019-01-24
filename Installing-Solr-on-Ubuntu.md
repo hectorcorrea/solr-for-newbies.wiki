@@ -29,7 +29,8 @@ apt install unzip
 
 
 # as solruser 
-curl http://mirror.cc.columbia.edu/pub/software/apache/lucene/solr/7.1.0/solr-7.1.0.zip > solr-7.1.0.zip
+
+curl http://archive.apache.org/dist/lucene/solr/7.1.0/solr-7.1.0.zip > solr-7.1.0.zip
 unzip solr-7.1.0.zip
 
 cd ~/solr-7.1.0/bin
