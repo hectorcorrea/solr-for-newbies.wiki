@@ -1,6 +1,6 @@
 ## Install dependencies
 
-As the **root** user install these dependencies:
+As the `root` user install these dependencies:
 ```
 $ java -version
   # java command not found
