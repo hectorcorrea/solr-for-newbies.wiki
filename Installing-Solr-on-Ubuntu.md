@@ -51,6 +51,13 @@ $ curl "http://localhost:8983/solr/bibdata/select?q=*"
 
 Under this setup the Solr binaries and you core data are under the home directory of the `solruser` account, for example: `/home/solruser/solr-7.1.0/`
 
+To stop Solr you'll run these commands:
+```
+$ cd ~/solr-7.1.0/bin
+$ ./solr status
+$ ./solr stop
+```
+
 
 ## Installing Solr as a service (preferred)
 This is the preferred method to install Solr but it is a bit more convoluted since it requires a few extra steps and switching back and forth between accounts. The advantage is that Solr will be installed as a service and will automatically restart when the machine is rebooted.
