@@ -1,20 +1,6 @@
-## Before installing
-Create user with [sudo access](https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ubuntu-quickstart). 
-
-SSH to the machine as **root** and then:
-```
-$ adduser solruser
-$ usermod -aG sudo solruser 
-$ su - solruser
-$ ls /root    
-  # access denied
-sudo ls /root 
-  # works 
-```
-
 ## Install dependencies
 
-As the *root* user install these dependencies:
+As the **root** user install these dependencies:
 ```
 $ java -version
   # java command not found
@@ -25,8 +11,23 @@ $ java -version
 $ apt install unzip
 ```
 
-## Download Solr and install it
-Download and install Solr using the **solruser* account:
+## Create a new account
+It is not recommended to run Solr as `root`, so let's create a [new user with sudo access](https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ubuntu-quickstart) that we will use instead of `root`. 
+
+SSH to the machine as `root` and then:
+```
+$ adduser solruser
+$ usermod -aG sudo solruser 
+$ su - solruser
+$ ls /root    
+  # access denied
+sudo ls /root 
+  # works 
+```
+
+
+## Installing Solr as a program (quick and dirty)
+This is a rather quick and dirty way of getting Solr running on the box for testing purposes.
 
 ```
 $ su - solruser
@@ -35,18 +36,6 @@ $ unzip solr-7.1.0.zip
 $ cd ~/solr-7.1.0/bin
 $ ./solr status
   # No Solr nodes are running.
-```
-
-Now you have two options:
-
-* One is to start Solr directly here and create a core. Your core will be created under `~/solr-7.1.0/solr/server/your-core`. See "Creating your core (the quick and dirty way)" section below.
-* The other option is to install Solr as a service so that it starts automatically even if the machine is rebooted. This is the preferred setup, but it requires a few extra steps and it will use a different path to store the core data, e.g. `/var/solr/data/your-core`. See "Installing Solr as a service" section below.
-
-## Creating your core (the quick and dirty way)
-
-Switch to the **solruser** account and then:
-```
-$ cd ~/solr-7.1.0/bin
 $ ./solr start
 $ ./solr create -c bibdata
 ```
@@ -60,15 +49,21 @@ $ curl "http://localhost:8983/solr/bibdata/select?q=*"
   # ...
 ```
 
-### To install as a service
-Unzip the solr-7.1.
-./install_solr_service.sh /root/solr-7.1.0.zip -u solruser
+Under this setup the Solr binaries and you core data are under the home directory of the `solruser` account, for example: `/home/solruser/solr-7.1.0/`
 
-If you want Solr to automatically start when the machine is booted you need to install it as a service.
 
-$ ./solr start 
-$ ./solr create -c bibdata
+## Installing Solr as a service (preferred)
+This is the preferred method to install Solr but it is a bit more convoluted since it requires to run a few extra steps and switching back and forth between accounts. The advantage is that Solr will be installed as a service and will automatically restart when the machine is rebooted.
+
+As the `root` user:
 ```
+$ curl http://archive.apache.org/dist/lucene/solr/7.1.0/solr-7.1.0.zip > solr-7.1.0.zip
+$ unzip solr-7.1.0.zip
+$ cd ~/solr-7.1.0/bin
+$ ./install_solr_service.sh /root/solr-7.1.0.zip -u solruser
+```
+
+
 
 
 ## Misc
