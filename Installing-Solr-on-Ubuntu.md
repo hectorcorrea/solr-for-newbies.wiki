@@ -21,7 +21,7 @@ $ usermod -aG sudo solruser
 $ su - solruser
 $ ls /root    
   # access denied
-sudo ls /root 
+$ sudo ls /root 
   # works 
 ```
 
