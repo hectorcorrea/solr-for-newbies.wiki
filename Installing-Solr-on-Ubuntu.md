@@ -74,7 +74,7 @@ Now, switch to the `solruser` user and create a new core:
 ```
 $ su - solruser
 $ cd /opt/solr/bin
-$ solr create -c bibdata
+$ ./solr create -c bibdata
 ```
 
 ...and then to test it:
