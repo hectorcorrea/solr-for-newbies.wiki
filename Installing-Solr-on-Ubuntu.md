@@ -55,7 +55,7 @@ Under this setup the Solr binaries and you core data are under the home director
 ## Installing Solr as a service (preferred)
 This is the preferred method to install Solr but it is a bit more convoluted since it requires to run a few extra steps and switching back and forth between accounts. The advantage is that Solr will be installed as a service and will automatically restart when the machine is rebooted.
 
-As the `root` user:
+Download and install Solr as a service using the `root` account:
 ```
 $ curl http://archive.apache.org/dist/lucene/solr/7.1.0/solr-7.1.0.zip > solr-7.1.0.zip
 $ unzip solr-7.1.0.zip
@@ -63,8 +63,30 @@ $ cd ~/solr-7.1.0/bin
 $ ./install_solr_service.sh /root/solr-7.1.0.zip -u solruser
 ```
 
+Now, switch to the `solruser` user and create a new core:
+```
+$ su - solruser
+$ cd /opt/solr/bin
+$ solr create -c bibdata
+```
 
+...and then to test it:
 
+```
+$ curl "http://localhost:8983/solr/bibdata/select?q=*"
+  # ...
+  #  "response":{"numFound":0,"start":0,"docs":[]
+  # ...
+```
+
+Under this setup the Solr binaries are under `/opt/solr` and your core data is under `/var/solr/data`.
+
+As the `solruser` you can check the status of the Solr service, start it, and stop it via these commands:
+```
+$ sudo service solr status
+$ sudo service solr stop
+$ sudo service solr start
+```
 
 ## Misc
 Solr Authentication
