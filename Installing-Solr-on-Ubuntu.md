@@ -53,7 +53,7 @@ Under this setup the Solr binaries and you core data are under the home director
 
 
 ## Installing Solr as a service (preferred)
-This is the preferred method to install Solr but it is a bit more convoluted since it requires to run a few extra steps and switching back and forth between accounts. The advantage is that Solr will be installed as a service and will automatically restart when the machine is rebooted.
+This is the preferred method to install Solr but it is a bit more convoluted since it requires a few extra steps and switching back and forth between accounts. The advantage is that Solr will be installed as a service and will automatically restart when the machine is rebooted.
 
 Download and install Solr as a service using the `root` account:
 ```
