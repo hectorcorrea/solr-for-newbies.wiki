@@ -31,9 +31,9 @@ This is a rather quick and dirty way of getting Solr running on the box for test
 
 ```
 $ su - solruser
-$ curl http://archive.apache.org/dist/lucene/solr/7.1.0/solr-7.1.0.zip > solr-7.1.0.zip
-$ unzip solr-7.1.0.zip
-$ cd ~/solr-7.1.0/bin
+$ curl http://archive.apache.org/dist/lucene/solr/7.4.0/solr-7.4.0.zip > solr-7.4.0.zip
+$ unzip solr-7.4.0.zip
+$ cd ~/solr-7.4.0/bin
 $ ./solr status
   # No Solr nodes are running.
 $ ./solr start
@@ -49,11 +49,11 @@ $ curl "http://localhost:8983/solr/bibdata/select?q=*"
   # ...
 ```
 
-Under this setup the Solr binaries and you core data are under the home directory of the `solruser` account, for example: `/home/solruser/solr-7.1.0/`
+Under this setup the Solr binaries and you core data are under the home directory of the `solruser` account, for example: `/home/solruser/solr-7.4.0/`
 
 To stop Solr you'll run these commands:
 ```
-$ cd ~/solr-7.1.0/bin
+$ cd ~/solr-7.4.0/bin
 $ ./solr status
 $ ./solr stop
 ```
@@ -64,10 +64,10 @@ This is the preferred method to install Solr but it is a bit more convoluted sin
 
 Download and install Solr as a service using the `root` account:
 ```
-$ curl http://archive.apache.org/dist/lucene/solr/7.1.0/solr-7.1.0.zip > solr-7.1.0.zip
-$ unzip solr-7.1.0.zip
-$ cd ~/solr-7.1.0/bin
-$ ./install_solr_service.sh /root/solr-7.1.0.zip -u solruser
+$ curl http://archive.apache.org/dist/lucene/solr/7.4.0/solr-7.4.0.zip > solr-7.4.0.zip
+$ unzip solr-7.4.0.zip
+$ cd ~/solr-7.4.0/bin
+$ ./install_solr_service.sh /root/solr-7.4.0.zip -u solruser
 ```
 
 Now, switch to the `solruser` user and create a new core:
