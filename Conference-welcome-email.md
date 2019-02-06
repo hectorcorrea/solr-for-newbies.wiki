@@ -1,4 +1,3 @@
-# EMAIL
 Hi everybody,
 
   Welcome to the Solr for newbies workshop. I hope you are as excited about Code4Lib as I am.
