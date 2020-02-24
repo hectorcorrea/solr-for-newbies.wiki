@@ -100,7 +100,7 @@ $ sudo service solr start
 Proxying port 80 to Solr via Apache reverse proxy: https://github.com/hectorcorrea/ubuntuserver#installing-and-configuring-apache
 
 
-## Misc
+## Authentication (unfinished)
 Solr Authentication
 https://lucene.apache.org/solr/guide/7_0/basic-authentication-plugin.html
 
