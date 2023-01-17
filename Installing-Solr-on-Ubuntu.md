@@ -63,10 +63,21 @@ This is the preferred method to install Solr but it is a bit more convoluted sin
 
 Download and install Solr as a service using the `root` account:
 ```
-$ curl http://archive.apache.org/dist/lucene/solr/8.4.1/solr-8.4.1.zip > solr-8.4.1.zip
-$ unzip solr-8.4.1.zip
-$ cd ~/solr-8.4.1/bin
-$ ./install_solr_service.sh /root/solr-8.4.1.zip -u solruser
+$ curl -OL http://archive.apache.org/dist/solr/solr/9.1.0/solr-9.1.0.tgz
+$ tar zxvf solr-9.1.0.tgz
+$ cd ~/solr-9.1.0/bin
+$ ./install_solr_service.sh /root/solr-9.1.0.tgz -u solruser
+
+  # 
+  # Extracting /root/solr-9.1.0.tgz to /opt
+  # Installing symlink /opt/solr -> /opt/solr-9.1.0 ...
+  # Installing /etc/init.d/solr script ...
+  # Installing /etc/default/solr.in.sh ...
+  # Service solr installed.
+  # Customize Solr startup configuration in /etc/default/solr.in.sh
+  # ...
+  # Jan 17 16:10:22 solr-server systemd[1]: Started LSB: Controls Apache Solr as a Service.
+  # 
 ```
 
 Now, switch to the `solruser` user and create a new core:
@@ -79,7 +90,7 @@ $ ./solr create -c bibdata
 ...and then to test it:
 
 ```
-$ curl "http://localhost:8983/solr/bibdata/select?q=*"
+$ curl 'http://localhost:8983/solr/bibdata/select?q=*'
   # ...
   #  "response":{"numFound":0,"start":0,"docs":[]
   # ...
@@ -96,38 +107,4 @@ $ sudo service solr start
 
 
 ## Making it available on port 80
-Proxying port 80 to Solr via Apache reverse proxy: https://github.com/hectorcorrea/ubuntuserver#installing-and-configuring-apache
-
-
-## Authentication (unfinished)
-Solr Authentication
-https://lucene.apache.org/solr/guide/7_0/basic-authentication-plugin.html
-
-Create a security.json file under server/solr/ with a default user of solr password SolrRocks
-
-```
-{
-  "authentication":{
-    "blockUnknown":true,
-    "class":"solr.BasicAuthPlugin",
-    "credentials":{
-    "solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="},
-    "":{"v":0}},
-  "authorization":{
-    "class":"solr.RuleBasedAuthorizationPlugin",
-    "permissions":[{"name":"security-edit", "role":"admin"}],
-    "user-role":{"solr":"admin"}
-  }
-}
-```
-
-Add a new user
-
-```
-curl --user solr:SolrRocks http://localhost:8983/solr/admin/authentication -H 'Content-type:application/json' -d '{ "set-user": {"code4lib" : "2018" }}'
-```
-
-Pass credentials in cURL
-```
-curl -u solr:SolrRocks http://localhost:8983/solr/bibdata/select?q=*
-```
+Proxying port 80 to Solr via Apache reverse proxy: https://github.com/hectorcorrea/ubuntuserver/blob/main/apache.md
