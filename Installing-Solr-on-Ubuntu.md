@@ -31,9 +31,9 @@ This is a rather quick and dirty way of getting Solr running on the box for test
 
 ```
 $ su - solruser
-$ curl http://archive.apache.org/dist/lucene/solr/8.4.1/solr-8.4.1.zip > solr-8.4.1.zip
-$ unzip solr-8.4.1.zip
-$ cd ~/solr-8.4.1/bin
+$ curl -OL http://archive.apache.org/dist/solr/solr/9.1.0/solr-9.1.0.tgz
+$ tar zxvf solr-9.1.0.tgz
+$ cd ~/solr-9.1.0/bin
 $ ./solr status
   # No Solr nodes are running.
 $ ./solr start
@@ -43,17 +43,16 @@ $ ./solr create -c bibdata
 ...and then to test it:
 
 ```
-$ curl "http://localhost:8983/solr/bibdata/select?q=*"
+$ curl 'http://localhost:8983/solr/bibdata/select?q=*'
   # ...
   #  "response":{"numFound":0,"start":0,"docs":[]
   # ...
 ```
 
-Under this setup the Solr binaries and you core data are under the home directory of the `solruser` account, for example: `/home/solruser/solr-8.4.1/`
+Under this setup the Solr binaries and you core data are under the home directory of the `solruser` account, for example: `/home/solruser/solr-9.1.0/`
 
 To stop Solr you'll run these commands:
 ```
-$ cd ~/solr-8.4.1/bin
 $ ./solr status
 $ ./solr stop
 ```
