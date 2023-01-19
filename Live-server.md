@@ -17,3 +17,17 @@ Restart apache
 $ systemctl restart apache2
 ```
 
+
+Recreating and re-populating our Solr core
+```
+$ su - solruser
+
+$ curl -OL https://raw.githubusercontent.com/hectorcorrea/solr-for-newbies/main/books.json
+$ /opt/solr/bin/solr delete -c bibdata
+$ /opt/solr/bin/solr create_core -c bibdata
+$ /opt/solr/bin/post -c bibdata books.json
+$ /opt/solr/bin/solr create_core -c empty_core
+```
+
+
+
