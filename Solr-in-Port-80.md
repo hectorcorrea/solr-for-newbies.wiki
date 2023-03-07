@@ -1,6 +1,8 @@
-Instructions to configure the local Solr on the server the day of the workshop.
+First install Apache and configure it to handle port 80: https://github.com/hectorcorrea/ubuntuserver/blob/main/apache.md
 
-Update Apache to point to our local Solr 
+
+Then configure Apache to point to our Solr instance running on the server:
+
 ```
 $ vi /etc/apache2/sites-enabled/000-default.conf
 
