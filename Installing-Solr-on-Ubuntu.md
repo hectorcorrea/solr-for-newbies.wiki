@@ -107,7 +107,6 @@ $ sudo service solr start
 
 
 ## Making it available on port 80
-Proxying port 80 to Solr via Apache reverse proxy: https://github.com/hectorcorrea/ubuntuserver/blob/main/apache.md
-
-Redirecting root to Solr: https://github.com/hectorcorrea/solr-for-newbies/wiki/Live-server
+* Install Apache and proxy port 80 to Apache: https://github.com/hectorcorrea/ubuntuserver/blob/main/apache.md
+* Redirecting root to Solr: https://github.com/hectorcorrea/solr-for-newbies/wiki/Live-server
 
