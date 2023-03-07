@@ -105,6 +105,6 @@ $ sudo service solr stop
 $ sudo service solr start
 ```
 
-## Exposing Solr through port 80
+### Exposing Solr through port 80
 Now that Solr is running as a service you can configure Apache to proxy [[Solr in port 80]]
 
