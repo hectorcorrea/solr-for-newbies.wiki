@@ -3,6 +3,7 @@
 docker stop solr-container
 docker rm solr-container
 
+# DANGER!!!
 docker system prune -a -f
 ```
 
